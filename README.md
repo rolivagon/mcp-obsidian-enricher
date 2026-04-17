@@ -74,31 +74,13 @@ El administrador de la app debe invitar a los usuarios como colaboradores:
 4. Agregar el email de cada miembro del equipo
 5. Una vez invitados, cada usuario puede ir a "OAuth & Permissions" → "Install to Workspace" para obtener su propio token
 
-### Paso 3: Configurar Jira
-
-1. Ir a [Atlassian API Tokens](https://id.atlassian.com/manage-profile/security/api-tokens)
-2. Click "Create API token"
-3. Nombrar el token y copiarlo
-4. Pegar en `.env`:
-   ```env
-   JIRA_DOMAIN=tu-dominio.atlassian.net
-   JIRA_TOKEN=tu-api-token
-   JIRA_EMAIL=tu-email@ejemplo.com
-   ```
-
-### Paso 4: Google Docs (Opcional)
-
-**Opción A: Desarrollo local (recomendado)**
+### Paso 3: Google Docs (Opcional)
 
 ```bash
 gcloud auth application-default login
 ```
 
-**Opción B: Service Account**
-
-```env
-GOOGLE_SERVICE_ACCOUNT_PATH=./ruta/a/service-account.json
-```
+Esto permite acceder directamente a los Google Docs a los que tengas acceso.
 
 ### Configuración final
 
@@ -107,11 +89,6 @@ Tu archivo `.env` debe verse así:
 ```env
 # Slack
 SLACK_TOKEN=xoxp-xxx...
-
-# Jira
-JIRA_DOMAIN=mi-equipo.atlassian.net
-JIRA_TOKEN=ATATTxxx...
-JIRA_EMAIL=yo@empresa.com
 
 # Server
 LOG_LEVEL=info
@@ -130,21 +107,6 @@ Cada desarrollador debe:
 
 **Nota**: Cada desarrollador tiene sus propias credenciales en su archivo `.env` local (ignorado por git).
 
-### Google Docs (Opcional)
-
-**Opción A: Desarrollo local (recomendado)**
-
-```bash
-gcloud auth application-default login
-```
-
-**Opción B: Service Account**
-Agregar a `.env`:
-
-```env
-GOOGLE_SERVICE_ACCOUNT_PATH=./google-credentials.json
-```
-
 ### Configuración individual (alternativa simple)
 
 Si prefieres no usar el sistema multi-usuario, puedes usar tokens estáticos:
@@ -152,11 +114,6 @@ Si prefieres no usar el sistema multi-usuario, puedes usar tokens estáticos:
 ```env
 # Slack (token estático)
 SLACK_TOKEN=xoxp-tu-token
-
-# Jira
-JIRA_DOMAIN=mi-equipo.atlassian.net
-JIRA_TOKEN=ATATTxxx...
-JIRA_EMAIL=yo@empresa.com
 ```
 
 ## 📝 Scripts Disponibles
@@ -327,11 +284,11 @@ Obtiene el sprint activo de un proyecto.
 
 ## 📦 Proveedores Soportados
 
-| Proveedor   | Estado   | Patrón URL                               | Capacidades                  |
-| ----------- | -------- | ---------------------------------------- | ---------------------------- |
-| Jira        | ✅ Listo | `https://*.atlassian.net/browse/KEY-123` | Sprints, issues, comentarios |
-| Slack       | ✅ Listo | `https://*.slack.com/archives/C*/p*`     | Mensajes, menciones, hilos   |
-| Google Docs | ✅ Listo | `https://docs.google.com/document/d/*`   | Extracción de documentos     |
+| Proveedor   | Estado               | Patrón URL                               | Capacidades                  |
+| ----------- | -------------------- | ---------------------------------------- | ---------------------------- |
+| Jira        | ~~❌ No disponible~~ | `https://*.atlassian.net/browse/KEY-123` | Sprints, issues, comentarios |
+| Slack       | ✅ Listo             | `https://*.slack.com/archives/C*/p*`     | Mensajes, menciones, hilos   |
+| Google Docs | ✅ Listo             | `https://docs.google.com/document/d/*`   | Extracción de documentos     |
 
 ## 🛠️ Troubleshooting
 
@@ -347,16 +304,9 @@ Obtiene el sprint activo de un proyecto.
 - Verifica que los scopes `channels:history` y `groups:history` estén configurados
 - Para canales privados, el bot debe ser miembro del canal
 
-### Error de autenticación en Jira
-
-- Verifica que `JIRA_EMAIL` coincida con la cuenta que creó el token
-- Regenera el API token si ha expirado
-- Para OAuth 2.0, ejecuta el script de refresh token si el access token expiró
-
 ### Google Docs no funciona
 
-- Para desarrollo local: asegúrate de haber ejecutado `gcloud auth application-default login`
-- Para service account: verifica que el archivo JSON existe en la ruta configurada
+- Asegúrate de haber ejecutado `gcloud auth application-default login`
 - Confirma que las APIs de Google Docs y Drive están habilitadas en tu proyecto
 
 ## 📁 Estructura del Proyecto
